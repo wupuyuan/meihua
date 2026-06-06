@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>梅花易数 - 时间起卦</title>
+  <style>
+    :root {
+      --bg-black: #0f0f10;
+      --bg-panel: #171718;
+      --bg-soft: #1f1f21;
+      --text-main: #e9d8a6;
+      --text-sub: #d6c18a;
+      --gold: #d4af37;
+      --gold-soft: #8f7527;
+      --border: #2f2f32;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      background: var(--bg-black);
+      color: var(--text-main);
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--bg-panel);
+      border-radius: 12px;
+      border: 1px solid var(--gold-soft);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      padding: 24px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    .lunar-line {
+      margin-top: -8px;
+      margin-bottom: 16px;
+      color: var(--gold);
+      font-size: 13px;
+      line-height: 1.6;
+      word-break: break-all;
+      background: var(--bg-soft);
+      border: 1px solid var(--gold-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .controls input {
+      font-size: 14px;
+      padding: 8px 10px;
+      height: 34px;
+      box-sizing: border-box;
+      border: 1px solid var(--gold-soft);
+      border-radius: 8px;
+      background: #0e0e0f;
+      color: var(--text-main);
+    }
+    button {
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      background: var(--gold);
+      color: #171718;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--gold);
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+    }
+    button:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .result {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: var(--bg-soft);
+    }
+    .label {
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .value {
+      font-size: 16px;
+      font-weight: 600;
+      word-break: break-all;
+      color: var(--text-main);
+    }
+    .calc-markdown {
+      font-size: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--gold-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .calc-section {
+      border-bottom: 1px dashed var(--border);
+      padding: 8px 0;
+    }
+    .calc-section:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+    .calc-row {
+      display: flex;
+      gap: 10px;
+      border-bottom: 1px dashed var(--border);
+      padding: 8px 0;
+    }
+    .calc-row:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+    .calc-row .calc-section {
+      flex: 1;
+      border-bottom: none;
+      padding: 0;
+    }
+    .calc-h1 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .calc-inline {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .calc-inline .calc-h1 {
+      margin-bottom: 0;
+    }
+    .calc-h2 {
+      margin: 6px 0 2px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #d8be6a;
+    }
+    .calc-text {
+      margin: 0;
+      line-height: 1.7;
+      color: var(--text-sub);
+      white-space: pre-line;
+    }
+    .calc-logic {
+      margin: 4px 0 8px;
+      line-height: 1.7;
+      color: var(--text-sub);
+      white-space: pre-line;
+    }
+    .calc-result {
+      margin: 0;
+      line-height: 1.7;
+      color: var(--text-main);
+      font-weight: 600;
+      white-space: pre-line;
+    }
+    .xiang-section {
+      margin-top: 14px;
+      border: 1px solid var(--gold-soft);
+      border-radius: 10px;
+      background: var(--bg-soft);
+      padding: 10px 12px;
+    }
+    .xiang-title {
+      color: var(--gold);
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+    .xiang-detail {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #181819;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .xiang-detail:last-child {
+      margin-bottom: 0;
+    }
+    .xiang-summary {
+      cursor: pointer;
+      padding: 8px 10px;
+      color: var(--text-main);
+      font-weight: 600;
+      list-style: none;
+      user-select: none;
+      background: #141415;
+    }
+    .xiang-summary::-webkit-details-marker {
+      display: none;
+    }
+    .xiang-summary::before {
+      content: "▸";
+      color: var(--gold);
+      margin-right: 6px;
+    }
+    .xiang-detail[open] .xiang-summary::before {
+      content: "▾";
+    }
+    .xiang-body {
+      padding: 8px 10px 10px;
+    }
+    .xiang-line {
+      margin: 0 0 6px;
+      line-height: 1.6;
+      color: var(--text-sub);
+      font-size: 13px;
+    }
+    .xiang-line:last-child {
+      margin-bottom: 0;
+    }
+    .xiang-key {
+      color: #e5cb79;
+      font-weight: 600;
+    }
+    .hint {
+      margin-top: 16px;
+      color: #6b7280;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .picker-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+    .picker-modal.show {
+      display: flex;
+    }
+    .picker-panel {
+      width: 340px;
+      max-width: calc(100vw - 24px);
+      background: var(--bg-panel);
+      border-radius: 12px;
+      border: 1px solid var(--gold-soft);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+      padding: 16px;
+    }
+    .picker-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--gold);
+    }
+    .picker-row {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .picker-section {
+      margin-bottom: 10px;
+    }
+    .picker-section:last-of-type {
+      margin-bottom: 14px;
+    }
+    .picker-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e9d8a6;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+    }
+    .picker-row input,
+    .picker-row select {
+      border: 1px solid var(--gold-soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+      background: #0e0e0f;
+      color: var(--text-main);
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .picker-row.select-date select {
+      min-width: 0;
+    }
+    .picker-row.select-time select {
+      min-width: 0;
+    }
+    .picker-row.select-date {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+    .picker-row.select-time {
+      grid-template-columns: 1fr 1fr;
+    }
+    .picker-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+      }
+      .container {
+        padding: 14px;
+      }
+      .controls {
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+      .controls input {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .icon-btn {
+        width: 34px;
+      }
+      .lunar-line {
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .calc-markdown {
+        font-size: 13px;
+        padding: 8px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="controls">
+      <input id="dtInput" type="text" placeholder="YYYY-MM-DD HH:mm" inputmode="numeric" />
+      <button id="pickBtn" class="secondary icon-btn" title="选择时间" aria-label="选择时间">☼</button>
+    </div>
+    <div class="lunar-line" id="lunarLine">农历：2026年4月12日 丙午年 【马年】 癸巳月 壬寅日 癸未时</div>
+
+    <div class="result">
+      <div class="calc-markdown" id="calcContent">—</div>
+    </div>
+    <div class="xiang-section">
+      <p class="xiang-title">八卦万物类象全表</p>
+      <div id="xiangContent">—</div>
+    </div>
+
+  </div>
+
+  <div class="picker-modal" id="pickerModal">
+    <div class="picker-panel">
+      <div class="picker-title">选择时间（24小时制）</div>
+      <div class="picker-section">
+        <div class="picker-label">日期</div>
+        <div class="picker-row select-date">
+          <select id="modalYear"></select>
+          <select id="modalMonth"></select>
+          <select id="modalDay"></select>
+        </div>
+      </div>
+      <div class="picker-section">
+        <div class="picker-label">时间</div>
+        <div class="picker-row select-time">
+          <select id="modalHour"></select>
+          <select id="modalMinute"></select>
+        </div>
+      </div>
+      <div class="picker-actions">
+        <button id="modalNowBtn" class="secondary" type="button">当前</button>
+        <button id="modalCancelBtn" class="secondary" type="button">取消</button>
+        <button id="modalConfirmBtn" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LUNAR_INFO = [
+      0x04BD8,0x04AE0,0x0A570,0x054D5,0x0D260,0x0D950,0x16554,0x056A0,0x09AD0,0x055D2,
+      0x04AE0,0x0A5B6,0x0A4D0,0x0D250,0x1D255,0x0B540,0x0D6A0,0x0ADA2,0x095B0,0x14977,
+      0x04970,0x0A4B0,0x0B4B5,0x06A50,0x06D40,0x1AB54,0x02B60,0x09570,0x052F2,0x04970,
+      0x06566,0x0D4A0,0x0EA50,0x06E95,0x05AD0,0x02B60,0x186E3,0x092E0,0x1C8D7,0x0C950,
+      0x0D4A0,0x1D8A6,0x0B550,0x056A0,0x1A5B4,0x025D0,0x092D0,0x0D2B2,0x0A950,0x0B557,
+      0x06CA0,0x0B550,0x15355,0x04DA0,0x0A5D0,0x14573,0x052D0,0x0A9A8,0x0E950,0x06AA0,
+      0x0AEA6,0x0AB50,0x04B60,0x0AAE4,0x0A570,0x05260,0x0F263,0x0D950,0x05B57,0x056A0,
+      0x096D0,0x04DD5,0x04AD0,0x0A4D0,0x0D4D4,0x0D250,0x0D558,0x0B540,0x0B5A0,0x195A6,
+      0x095B0,0x049B0,0x0A974,0x0A4B0,0x0B27A,0x06A50,0x06D40,0x0AF46,0x0AB60,0x09570,
+      0x04AF5,0x04970,0x064B0,0x074A3,0x0EA50,0x06B58,0x05AC0,0x0AB60,0x096D5,0x092E0,
+      0x0C960,0x0D954,0x0D4A0,0x0DA50,0x07552,0x056A0,0x0ABB7,0x025D0,0x092D0,0x0CAB5,
+      0x0A950,0x0B4A0,0x0BAA4,0x0AD50,0x055D9,0x04BA0,0x0A5B0,0x15176,0x052B0,0x0A930,
+      0x07954,0x06AA0,0x0AD50,0x05B52,0x04B60,0x0A6E6,0x0A4E0,0x0D260,0x0EA65,0x0D530,
+      0x05AA0,0x076A3,0x096D0,0x04BD7,0x04AD0,0x0A4D0,0x1D0B6,0x0D250,0x0D520,0x0DD45,
+      0x0B5A0,0x056D0,0x055B2,0x049B0,0x0A577,0x0A4B0,0x0AA50,0x1B255,0x06D20,0x0ADA0,
+      0x14B63
+    ];
+
+    const TRIGRAM_BY_REMAINDER = { 1: "乾", 2: "兑", 3: "离", 4: "震", 5: "巽", 6: "坎", 7: "艮", 0: "坤" };
+    const TRIGRAM_SYMBOL = { "乾": "☰", "兑": "☱", "离": "☲", "震": "☳", "巽": "☴", "坎": "☵", "艮": "☶", "坤": "☷" };
+    const TRIGRAM_LINES = {
+      "乾": [1, 1, 1], "兑": [1, 1, 0], "离": [1, 0, 1], "震": [0, 0, 1],
+      "巽": [0, 1, 1], "坎": [0, 1, 0], "艮": [1, 0, 0], "坤": [0, 0, 0]
+    };
+    const TRIGRAM_WUXING = { "乾": "金", "兑": "金", "离": "火", "震": "木", "巽": "木", "坎": "水", "艮": "土", "坤": "土" };
+    const HEXAGRAM_NAME = {
+      "乾-乾":"乾为天","乾-兑":"天泽履","乾-离":"天火同人","乾-震":"天雷无妄","乾-巽":"天风姤","乾-坎":"天水讼","乾-艮":"天山遁","乾-坤":"天地否",
+      "兑-乾":"泽天夬","兑-兑":"兑为泽","兑-离":"泽火革","兑-震":"泽雷随","兑-巽":"泽风大过","兑-坎":"泽水困","兑-艮":"泽山咸","兑-坤":"泽地萃",
+      "离-乾":"火天大有","离-兑":"火泽睽","离-离":"离为火","离-震":"火雷噬嗑","离-巽":"火风鼎","离-坎":"火水未济","离-艮":"火山旅","离-坤":"火地晋",
+      "震-乾":"雷天大壮","震-兑":"雷泽归妹","震-离":"雷火丰","震-震":"震为雷","震-巽":"雷风恒","震-坎":"雷水解","震-艮":"雷山小过","震-坤":"雷地豫",
+      "巽-乾":"风天小畜","巽-兑":"风泽中孚","巽-离":"风火家人","巽-震":"风雷益","巽-巽":"巽为风","巽-坎":"风水涣","巽-艮":"风山渐","巽-坤":"风地观",
+      "坎-乾":"水天需","坎-兑":"水泽节","坎-离":"水火既济","坎-震":"水雷屯","坎-巽":"水风井","坎-坎":"坎为水","坎-艮":"水山蹇","坎-坤":"水地比",
+      "艮-乾":"山天大畜","艮-兑":"山泽损","艮-离":"山火贲","艮-震":"山雷颐","艮-巽":"山风蛊","艮-坎":"山水蒙","艮-艮":"艮为山","艮-坤":"山地剥",
+      "坤-乾":"地天泰","坤-兑":"地泽临","坤-离":"地火明夷","坤-震":"地雷复","坤-巽":"地风升","坤-坎":"地水师","坤-艮":"地山谦","坤-坤":"坤为地"
+    };
+    const HEXAGRAM_SYMBOL = {
+      "乾-乾":"䷀","乾-兑":"䷉","乾-离":"䷌","乾-震":"䷘","乾-巽":"䷫","乾-坎":"䷅","乾-艮":"䷠","乾-坤":"䷋",
+      "兑-乾":"䷪","兑-兑":"䷹","兑-离":"䷰","兑-震":"䷐","兑-巽":"䷛","兑-坎":"䷮","兑-艮":"䷞","兑-坤":"䷬",
+      "离-乾":"䷍","离-兑":"䷷","离-离":"䷝","离-震":"䷶","离-巽":"䷲","离-坎":"䷿","离-艮":"䷻","离-坤":"䷝",
+      "震-乾":"䷡","震-兑":"䷵","震-离":"䷶","震-震":"䷳","震-巽":"䷟","震-坎":"䷧","震-艮":"䷽","震-坤":"䷏",
+      "巽-乾":"䷩","巽-兑":"䷼","巽-离":"䷥","巽-震":"䷩","巽-巽":"䷸","巽-坎":"䷺","巽-艮":"䷷","巽-坤":"䷭",
+      "坎-乾":"䷕","坎-兑":"䷗","坎-离":"䷾","坎-震":"䷂","坎-巽":"䷯","坎-坎":"䷵","坎-艮":"䷦","坎-坤":"䷆",
+      "艮-乾":"䷮","艮-兑":"䷬","艮-离":"䷕","艮-震":"䷚","艮-巽":"䷑","艮-坎":"䷄","艮-艮":"䷳","艮-坤":"䷎",
+      "坤-乾":"䷊","坤-兑":"䷒","坤-离":"䷣","坤-震":"䷗","坤-巽":"䷭","坤-坎":"䷆","坤-艮":"䷎","坤-坤":"䷁"
+    };
+    const BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+    const ZODIAC = { "子": "鼠", "丑": "牛", "寅": "虎", "卯": "兔", "辰": "龙", "巳": "蛇", "午": "马", "未": "羊", "申": "猴", "酉": "鸡", "戌": "狗", "亥": "猪" };
+    const STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+    const BRANCH_NUM = Object.fromEntries(BRANCHES.map((x, i) => [x, i + 1]));
+
+    const LINE_TO_NAME = { 1: "初爻动", 2: "二爻动", 3: "三爻动", 4: "四爻动", 5: "五爻动", 6: "上爻动" };
+    const BA_GUA_XIANG = [
+      {
+        name: "乾卦（☰，金）",
+        lines: [
+          ["天时", "天、风、天雷、西北方、秋冬之交、戌亥年月日时、金年月日时"],
+          ["地理", "西北方、京都、大郡、形胜之地、高丘之所"],
+          ["人物", "君父、大人、老人、长者、官宦、名人、公门人"],
+          ["人事", "刚健武勇、果决、多动少静、高上下屈、刚健中正"],
+          ["身体", "首、骨、肺"],
+          ["时序", "秋、九十月之交、戌亥年月日时、金年月日时"],
+          ["静物", "金玉、宝珠、圆物、水果、刚物、冠、镜"],
+          ["动物", "马、天鹅、狮、象"],
+          ["屋舍", "公廨、楼台、高堂、大厦、驿舍、西北向之居"],
+          ["家宅", "秋占宅兴隆，夏占有祸，冬占吉，春占不利"],
+          ["婚姻", "贵官之眷，有声名之家，秋占宜成，冬夏不利"],
+          ["饮食", "马肉、珍珠、多骨、肝肺、干肉、水果、诸物之首、圆物、辛辣之物"],
+          ["生产", "易生，秋生贵子，夏占有损，坐宜向西北"],
+          ["求名", "有名，官随朝内任，刑官、武职、掌权，宜西北方之任，天使、驿官"],
+          ["谋望", "有成，利公门，宜动中有财，夏占不成，冬占多谋少遂"],
+          ["交易", "宜金玉宝珠贵货，易成，夏占不利"],
+          ["求利", "有财，金玉之利，公门中得财，秋占大利，夏占损财，冬占无财"],
+          ["出行", "利于出行，宜入京师，利西北之行，夏占不利"],
+          ["谒见", "利见大人，有德行之人，宜见贵官，可见"],
+          ["疾病", "头面之疾、肺疾、筋骨疾、上焦疾，夏占不安"],
+          ["官讼", "健讼，有贵人助，秋占得胜，夏占失理"],
+          ["坟墓", "宜向西北，宜乾山气脉，宜天穴，宜高，秋占出贵，夏占大凶"],
+          ["方道", "西北"],
+          ["五色", "大赤色、玄色"],
+          ["姓字", "带金旁者，商音，行位一四九"],
+          ["数目", "一、四、九"]
+        ]
+      },
+      {
+        name: "坤卦（☷，土）",
+        lines: [
+          ["天时", "云阴、雾气"],
+          ["地理", "田野、乡里、平地、西南方"],
+          ["人物", "老母、后母、农夫、乡人、众人、大腹人"],
+          ["人事", "吝啬、柔顺、懦弱、众多、卑贱"],
+          ["身体", "腹、脾、胃、肉"],
+          ["时序", "辰戌丑未月、未申年月日时、八五十月日"],
+          ["静物", "方物、柔物、布帛、丝绵、五谷、舆斧、瓦器"],
+          ["动物", "牛、百兽、牝马"],
+          ["屋舍", "西南向村舍、田舍、矮屋、土阶、仓库"],
+          ["家宅", "安稳、多阴气，春占宅舍不安"],
+          ["婚姻", "利于婚姻，宜税产之家、乡村之家，或寡妇之家，春占不利"],
+          ["生产", "易产，春占难产，有损或不利于母，坐宜西南方"],
+          ["求名", "有名，宜西南方，或教官、农官守土之职，春占虚名"],
+          ["交易", "宜利交易，宜田土交易，宜五谷、利贱货、重物、布帛，静中有财，春占不利"],
+          ["求利", "有利，宜土中之利，贱货重物之利，静中得财，春占无财，多中取利"],
+          ["谋望", "利求谋，邻里求谋，静中求谋，春占少遂，或谋于妇人"],
+          ["出行", "可行，宜西南行，宜往乡里行，宜陆行，春占不宜行"],
+          ["谒见", "可见，利见乡人，宜见亲朋或阴人，春不宜见"],
+          ["疾病", "腹疾、脾胃之病、饮食停伤、谷食不化"],
+          ["官讼", "理顺，得众情，讼当解散"],
+          ["坟墓", "宜向西南之穴、平阳之地，近田野，宜低葬，春不可葬"],
+          ["姓字", "宫音，带土姓人，行位八五十"],
+          ["方道", "西南"],
+          ["五味", "甘"],
+          ["五色", "黄、黑"],
+          ["数目", "八、五、十"]
+        ]
+      },
+      {
+        name: "震卦（☳，木）",
+        lines: [
+          ["天时", "雷"],
+          ["地理", "东方、树木、闹市、大途、竹林、草木茂盛之所"],
+          ["人物", "长男"],
+          ["人事", "起动、怒、虚惊、鼓噪、多动、少静"],
+          ["身体", "足、肝、发、声音"],
+          ["时序", "春三月、卯年月日时、四八月日"],
+          ["静物", "木竹、萑苇（属竹木者）、花果鲜葩之物"],
+          ["动物", "龙、蛇"],
+          ["屋舍", "东向之居、山林之处、楼阁"],
+          ["家宅", "宅中不时有虚惊，春冬吉，秋占不利"],
+          ["饮食", "蹄、肉、山林野味、鲜肉、果酸味、菜蔬"],
+          ["婚姻", "可成，声名之家，利长男之婚，秋占不宜婚"],
+          ["求利", "山林竹木之财，动处求财，或山林竹木茶货之利"],
+          ["求名", "有名，宜东方之任、施号发令之职、掌刑狱之官、竹木税课之任，或闹市司货之职"],
+          ["生产", "虚惊，胎动不安，头胎必生男，坐宜向东，秋占必有损"],
+          ["交易", "可成，进退不一，利山林交易，秋占不吉"],
+          ["谋望", "可望，可成，宜动中谋，秋占不遂"],
+          ["出行", "可行，有出入之利，宜向东南行，秋占不利"],
+          ["谒见", "可见，利见山林之人，利见有声名之人"],
+          ["疾病", "足疾、肝经之疾、惊怖不安"],
+          ["官讼", "健讼，有虚惊，秋占不吉"],
+          ["坟墓", "利东向，山林中穴，秋不利"],
+          ["姓字", "角音，带木姓人，行位四八三"],
+          ["方道", "东"],
+          ["五色", "青、绿、碧"],
+          ["五味", "酸味"],
+          ["数目", "四、八、三"]
+        ]
+      },
+      {
+        name: "巽卦（☴，木）",
+        lines: [
+          ["天时", "风"],
+          ["地理", "东南方之地、草木茂秀之所、花果菜园"],
+          ["人物", "长女、秀士、寡妇之人、山林仙道之人"],
+          ["人事", "柔而直、巧、工、艺术、精神、躁进、长于趋奉"],
+          ["身体", "股、肱、气疾、风疾、中凤、寒邪、气疾"],
+          ["时序", "春夏之交、三五八月日时、辰巳年月日时"],
+          ["静物", "木香、绳、直物、长物、竹木、工巧之器"],
+          ["动物", "鸡、百禽、山林中之禽虫"],
+          ["屋舍", "东南向之居、寺观楼园、山林之居"],
+          ["家宅", "安稳利市，春占吉，秋占不安"],
+          ["婚姻", "可成，宜长女之婚，秋占不利"],
+          ["饮食", "鸡肉、山林之味、蔬菜、酸味"],
+          ["生产", "易生，头胎产女，秋占损胎，宜向东南坐"],
+          ["求名", "有名，宜文职，有风宪之力，宜入风宪，宜茶盐竹木税货之职，宜东南之任"],
+          ["求利", "有利三倍，宜山林之利，秋占不吉，竹木茶货之类"],
+          ["交易", "可成，进退不一，利山林交易，秋占不利"],
+          ["谋望", "可谋望，有财，可成，秋占多谋少遂"],
+          ["出行", "可行，有出入之利，宜向东南行，秋占不利"],
+          ["谒见", "可见，利见山林之人，利见文人秀士"],
+          ["疾病", "股肱之疾、风疾、肠疾、中风、寒邪气疾"],
+          ["官讼", "宜和，恐遭刑，秋占不吉"],
+          ["坟墓", "宜东南方，山林之穴，多树木，秋占不利"],
+          ["姓字", "角音，草木旁姓氏，行位五三八"],
+          ["方道", "东南"],
+          ["五色", "青、绿、碧、洁白"],
+          ["五味", "酸味"],
+          ["数目", "五、三、八"]
+        ]
+      },
+      {
+        name: "坎卦（☵，水）",
+        lines: [
+          ["天时", "雨、月、雪、霜、露"],
+          ["地理", "北方、江湖、溪涧、泉井、卑湿之地（沟渎池沼、有水处）"],
+          ["人物", "中男、江湖之人、舟人、盗贼"],
+          ["人事", "险陷卑下，外示以柔，内序以利，漂泊不成，随波逐流"],
+          ["身体", "耳、血、肾"],
+          ["时序", "冬十一月、子年月日时、一六之月日"],
+          ["静物", "水带子带核之物、弓轮矫揉之物、酒器水具"],
+          ["动物", "豕、鱼、水中之物"],
+          ["屋舍", "北向之居、水居、近水"],
+          ["家宅", "不安，多阴盗，宜防水厄，冬占吉，夏占不安"],
+          ["婚姻", "利中男之婚，宜北方之婚，冬占吉，夏占不利"],
+          ["生产", "难产有险，宜次胎，冬占吉，夏占凶"],
+          ["交易", "不利，宜水边贸易、鱼盐之利，或险陷交易"],
+          ["求利", "有险，防失脱，冬占吉，夏占无利"],
+          ["谋望", "难遂，多遇险阻"],
+          ["出行", "不利，防失脱，冬占可行，夏占不利"],
+          ["谒见", "难见，防失脱"],
+          ["疾病", "耳疾、心疾、肾疾、血病、胃冷、水泻"],
+          ["官讼", "险陷不利，冬占吉，夏占凶"],
+          ["坟墓", "宜北向，水旁之穴，冬占吉，夏占不利"],
+          ["姓字", "羽音，带水旁姓氏，行位一六"],
+          ["方道", "北方"],
+          ["五色", "黑"],
+          ["五味", "咸"],
+          ["数目", "一、六"]
+        ]
+      },
+      {
+        name: "离卦（☲，火）",
+        lines: [
+          ["天时", "日、电、虹、霓、霞"],
+          ["地理", "南方，干亢之地，窑灶，炉冶之所，刚暴之地，其地外高内低"],
+          ["人物", "中女、文人、大腹、目疾人、介胄之士"],
+          ["人事", "文画明达，光明，磊落，虚心，聪明，知书达理，性燥"],
+          ["身体", "目、心、上焦"],
+          ["时序", "夏五月、午年月日时、三七月日"],
+          ["静物", "火、赤手、文书、甲胄、干戈、SB 之物"],
+          ["动物", "雉、龟、鳖、蚌、蟹、螺、蛇、禽鸟"],
+          ["屋舍", "南向之居，阳明之宅，明窗，虚室"],
+          ["家宅", "安稳，宜向明爽，夏占吉，冬占凶"],
+          ["婚姻", "宜中女之婚，夏占吉，冬占不利"],
+          ["生产", "易生，头胎生女，夏占吉，冬占不利"],
+          ["交易", "易成，宜文书交易，夏占吉，冬占不利"],
+          ["求利", "有财，宜南方求财，文书之利，夏占吉，冬占不利"],
+          ["谋望", "可成，宜向南方，文书之谋，夏占吉，冬占不利"],
+          ["出行", "可行，宜向南方，文书之利，夏占吉，冬占不利"],
+          ["谒见", "可见，利见文人秀士，夏占吉，冬占不利"],
+          ["疾病", "目疾、心疾、上焦疾、热病、夏占凶，冬占吉"],
+          ["官讼", "明辨是非，夏占吉，冬占不利"],
+          ["坟墓", "宜南向，明爽之穴，夏占吉，冬占不利"],
+          ["姓字", "徵音，带火旁姓氏，行位三二七"],
+          ["方道", "南方"],
+          ["五色", "红、紫、赤"],
+          ["五味", "苦"],
+          ["数目", "三、二、七"]
+        ]
+      },
+      {
+        name: "艮卦（☶，土）",
+        lines: [
+          ["天时", "云、雾、山岚"],
+          ["地理", "东北方，山，丘陵，坟地，田垄，东北方高冈之地"],
+          ["人物", "少男、闲人、山中人、童子"],
+          ["人事", "阻隔，守静，进退不决，止，不见，失时"],
+          ["身体", "手指、骨、鼻、背"],
+          ["时序", "冬春之月、十二月、丑寅年月日时、七五十月日"],
+          ["静物", "土石、瓜果、黄物、土中之物、阍寺"],
+          ["动物", "虎、狗、鼠、百兽、黔喙之物"],
+          ["屋舍", "东北方之居，山居近石，近路之宅"],
+          ["家宅", "安稳，冬春占吉，夏秋占不利，防田土之灾"],
+          ["婚姻", "阻隔难成，成亦迟，利少男之婚，宜对乡里婚，春占不利"],
+          ["生产", "难产，有险，或生在山林石旁，头胎生男，春占不利"],
+          ["交易", "难成，宜田土交易，宜山地之货，冬春占吉，夏秋不利"],
+          ["求利", "无利，防阻隔，冬春占吉，夏秋不利"],
+          ["谋望", "阻隔难成，冬春占吉，夏秋不利"],
+          ["出行", "不宜出行，有阻隔，冬春占可行，夏秋不利"],
+          ["谒见", "难见，防阻隔，冬春占可见，夏秋不利"],
+          ["疾病", "手指之疾、脾胃之疾、骨节之疾、鼻疾、背疾"],
+          ["官讼", "阻隔难伸，冬春占吉，夏秋不利"],
+          ["坟墓", "宜东北方，近山之穴，冬春占吉，夏秋不利"],
+          ["姓字", "宫音，带土旁姓氏，行位七八五"],
+          ["方道", "东北方"],
+          ["五色", "黄"],
+          ["五味", "甘"],
+          ["数目", "七、八、五"]
+        ]
+      },
+      {
+        name: "兑卦（☱，金）",
+        lines: [
+          ["天时", "雨、泽、新月、星"],
+          ["地理", "西方，泽，水际，缺池，废井，山崩之地，水毁之处"],
+          ["人物", "少女、妾、歌妓、伶人、译人、巫师、仆妾"],
+          ["人事", "喜悦、口舌、毁谤、谗言、争讼、淫佚、私邪"],
+          ["身体", "口、舌、肺、痰、涎"],
+          ["时序", "秋八月、酉年月日时、二四九月日"],
+          ["静物", "金刀、金类、乐器、废物、缺器之物、带口之物、金属之器"],
+          ["动物", "羊、泽中之物、白色、有口缺之物、鱼"],
+          ["屋舍", "西向之居，近泽之居，败墙、毁宅、破屋"],
+          ["家宅", "不安，防口舌，秋占吉，夏占不利"],
+          ["婚姻", "可成，宜少女之婚，秋占吉，夏占不利"],
+          ["生产", "易生，头胎生女，秋占吉，夏占不利"],
+          ["交易", "可成，宜金玉交易，秋占吉，夏占不利"],
+          ["求利", "有财，宜西方求财，金玉之利，秋占吉，夏占不利"],
+          ["谋望", "可成，宜向西方，喜悦之谋，秋占吉，夏占不利"],
+          ["出行", "可行，宜向西方，喜悦之行，秋占吉，夏占不利"],
+          ["谒见", "可见，利见少女，秋占吉，夏占不利"],
+          ["疾病", "口疾、舌疾、肺疾、痰涎之疾、夏占凶，秋占吉"],
+          ["官讼", "口舌是非，秋占吉，夏占不利"],
+          ["坟墓", "宜西向，近泽之穴，秋占吉，夏占不利"],
+          ["姓字", "商音，带金旁姓氏，行位二四九"],
+          ["方道", "西方"],
+          ["五色", "白"],
+          ["五味", "辛"],
+          ["数目", "二、四、九"]
+        ]
+      }
+    ];
+
+    const LINES_TO_TRIGRAM = (() => {
+      const map = {};
+      Object.keys(TRIGRAM_LINES).forEach((k) => { map[TRIGRAM_LINES[k].join("")] = k; });
+      return map;
+    })();
+
+    /**
+     * 将索引转为干支。
+     */
+    function ganzhiFromIndex(index) {
+      const i = ((index % 60) + 60) % 60;
+      return `${STEMS[i % 10]}${BRANCHES[i % 12]}`;
+    }
+
+    /**
+     * 年干支（按农历年）。
+     */
+    function getYearGanZhi(lunarYear) {
+      const stemIndex = (lunarYear - 4) % 10;
+      const branchIndex = (lunarYear - 4) % 12;
+      return {
+        text: `${STEMS[(stemIndex + 10) % 10]}${BRANCHES[(branchIndex + 12) % 12]}`,
+        stemIndex: (stemIndex + 10) % 10
+      };
+    }
+
+    /**
+     * 根据公历日期获取节气月（寅月=1…丑月=12），用于八字月柱。
+     * 以常见节气中值日期为界，可满足绝大多数场景（边界±1天属正常浮动）。
+     */
+    function getTermMonth(dt) {
+      const m = dt.getMonth() + 1;
+      const d = dt.getDate();
+      if (m === 1 && d < 6) return 11;                // 子月（大雪后小寒前）
+      if (m === 1 || (m === 2 && d < 4)) return 12;   // 丑月（小寒后立春前）
+      if (m === 2 || (m === 3 && d < 6)) return 1;    // 寅月（立春后惊蛰前）
+      if (m === 3 || (m === 4 && d < 5)) return 2;    // 卯月
+      if (m === 4 || (m === 5 && d < 6)) return 3;    // 辰月
+      if (m === 5 || (m === 6 && d < 6)) return 4;    // 巳月
+      if (m === 6 || (m === 7 && d < 7)) return 5;    // 午月
+      if (m === 7 || (m === 8 && d < 7)) return 6;    // 未月
+      if (m === 8 || (m === 9 && d < 7)) return 7;    // 申月
+      if (m === 9 || (m === 10 && d < 8)) return 8;   // 酉月
+      if (m === 10 || (m === 11 && d < 7)) return 9;  // 戌月
+      if (m === 11 || (m === 12 && d < 7)) return 10; // 亥月
+      return 11;                                      // 子月（大雪后小寒前）
+    }
+
+    /**
+     * 月干支（按年干推寅月天干，使用节气月）。
+     */
+    function getMonthGanZhi(yearStemIndex, termMonth) {
+      const monthBranchIndex = (termMonth + 1) % 12; // 正月起寅
+      const yearStemStart = {
+        0: 2, 5: 2,  // 甲己年丙寅月
+        1: 4, 6: 4,  // 乙庚年戊寅月
+        2: 6, 7: 6,  // 丙辛年庚寅月
+        3: 8, 8: 8,  // 丁壬年壬寅月
+        4: 0, 9: 0   // 戊癸年甲寅月
+      };
+      const startStemIndex = yearStemStart[yearStemIndex];
+      const monthStemIndex = (startStemIndex + termMonth - 1) % 10;
+      return `${STEMS[monthStemIndex]}${BRANCHES[monthBranchIndex]}`;
+    }
+
+    /**
+     * 日干支（以 1984-01-31 为甲子日基准）。
+     */
+    function getDayGanZhi(dt) {
+      const base = new Date(1984, 0, 31);
+      const current = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+      const diffDays = Math.floor((current - base) / 86400000);
+      const idx = ((diffDays % 60) + 60) % 60;
+      return {
+        text: ganzhiFromIndex(idx),
+        stemIndex: idx % 10
+      };
+    }
+
+    /**
+     * 时干支（按日干推子时天干）。
+     */
+    function getHourGanZhi(dayStemIndex, hour24) {
+      const hourBranchIndex = Math.floor((hour24 + 1) / 2) % 12;
+      const dayStemStart = {
+        0: 0, 5: 0,  // 甲己日起甲子
+        1: 2, 6: 2,  // 乙庚日起丙子
+        2: 4, 7: 4,  // 丙辛日起戊子
+        3: 6, 8: 6,  // 丁壬日起庚子
+        4: 8, 9: 8   // 戊癸日起壬子
+      };
+      const startStemIndex = dayStemStart[dayStemIndex];
+      const hourStemIndex = (startStemIndex + hourBranchIndex) % 10;
+      return `${STEMS[hourStemIndex]}${BRANCHES[hourBranchIndex]}`;
+    }
+
+    /**
+     * 获取农历闰月，0 表示无闰月。
+     */
+    function leapMonth(year) {
+      return LUNAR_INFO[year - 1900] & 0xF;
+    }
+
+    /**
+     * 获取闰月天数。
+     */
+    function leapDays(year) {
+      const lm = leapMonth(year);
+      if (lm === 0) return 0;
+      return (LUNAR_INFO[year - 1900] & 0x10000) ? 30 : 29;
+    }
+
+    /**
+     * 获取农历普通月天数。
+     */
+    function monthDays(year, month) {
+      return (LUNAR_INFO[year - 1900] & (0x10000 >> month)) ? 30 : 29;
+    }
+
+    /**
+     * 获取农历年总天数。
+     */
+    function lunarYearDays(year) {
+      let total = 348;
+      let mask = 0x8000;
+      const info = LUNAR_INFO[year - 1900];
+      while (mask > 0x8) {
+        if (info & mask) total += 1;
+        mask >>= 1;
+      }
+      return total + leapDays(year);
+    }
+
+    /**
+     * 公历转农历。
+     */
+    function solarToLunar(dt) {
+      const base = new Date(1900, 0, 31);
+      let offset = Math.floor((new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()) - base) / 86400000);
+
+      let year = 1900;
+      while (year < 2100 && offset >= lunarYearDays(year)) {
+        offset -= lunarYearDays(year);
+        year += 1;
+      }
+
+      const leap = leapMonth(year);
+      let isLeap = false;
+      let month = 1;
+
+      while (month <= 12) {
+        let days;
+        if (leap && month === (leap + 1) && !isLeap) {
+          month -= 1;
+          isLeap = true;
+          days = leapDays(year);
+        } else {
+          days = monthDays(year, month);
+        }
+
+        if (offset < days) break;
+        offset -= days;
+
+        if (isLeap && month === leap) isLeap = false;
+        month += 1;
+      }
+
+      return { year, month, day: offset + 1, isLeap };
+    }
+
+    /**
+     * 根据农历年取年支。
+     */
+    function getYearBranch(lunarYear) {
+      return BRANCHES[(lunarYear - 4) % 12];
+    }
+
+    /**
+     * 根据 24 小时制取时辰地支。
+     */
+    function getHourBranch(hour24) {
+      const idx = Math.floor((hour24 + 1) / 2) % 12;
+      return BRANCHES[idx];
+    }
+
+    /**
+     * 数字取八卦。
+     */
+    function trigramFromNumber(n) {
+      return TRIGRAM_BY_REMAINDER[n % 8];
+    }
+
+    /**
+     * 根据动爻计算变卦上下卦。
+     */
+    function calcChangedTrigrams(upper, lower, movingLine) {
+      const lines = [...TRIGRAM_LINES[lower], ...TRIGRAM_LINES[upper]];
+      const idxMap = [2, 1, 0, 5, 4, 3];
+      const idx = idxMap[movingLine - 1];
+      lines[idx] = lines[idx] ? 0 : 1;
+      const changedLower = LINES_TO_TRIGRAM[lines.slice(0, 3).join("")];
+      const changedUpper = LINES_TO_TRIGRAM[lines.slice(3, 6).join("")];
+      return { changedUpper, changedLower };
+    }
+
+    /**
+     * 计算互卦上下卦。
+     */
+    function calcHuTrigrams(upper, lower) {
+      const lines = [...TRIGRAM_LINES[lower], ...TRIGRAM_LINES[upper]];
+      const huLower = LINES_TO_TRIGRAM[[lines[1], lines[0], lines[5]].join("")];
+      const huUpper = LINES_TO_TRIGRAM[[lines[0], lines[5], lines[4]].join("")];
+      return { huUpper, huLower };
+    }
+
+    /**
+     * 计算梅花易数时间起卦。
+     */
+    function meihuaFromDate(dt) {
+      const lunar = solarToLunar(dt);
+      const yearBranch = getYearBranch(lunar.year);
+      const hourBranch = getHourBranch(dt.getHours());
+      const yearGanZhiInfo = getYearGanZhi(lunar.year);
+      const termMonth = getTermMonth(dt);
+      const monthGanZhi = getMonthGanZhi(yearGanZhiInfo.stemIndex, termMonth);
+      const dayGanZhiInfo = getDayGanZhi(dt);
+      const hourGanZhi = getHourGanZhi(dayGanZhiInfo.stemIndex, dt.getHours());
+      const zodiac = ZODIAC[yearGanZhiInfo.text[1]] || "—";
+
+      const yearNum = BRANCH_NUM[yearBranch];
+      const hourNum = BRANCH_NUM[hourBranch];
+      const upperSeed = yearNum + lunar.month + lunar.day;
+      const lowerSeed = upperSeed + hourNum;
+      const upperRem = upperSeed % 8;
+      const lowerRem = lowerSeed % 8;
+      const movingRawRem = lowerSeed % 6;
+
+      const upper = trigramFromNumber(upperSeed);
+      const lower = trigramFromNumber(lowerSeed);
+
+      let moving = movingRawRem;
+      if (moving === 0) moving = 6;
+
+      const { changedUpper, changedLower } = calcChangedTrigrams(upper, lower, moving);
+      const { huUpper, huLower } = calcHuTrigrams(upper, lower);
+      const hexCode = (u, l) => TRIGRAM_LINES[u].join("") + TRIGRAM_LINES[l].join("");
+      const originHex = `${HEXAGRAM_NAME[`${upper}-${lower}`]} ${HEXAGRAM_SYMBOL[`${upper}-${lower}`]} ${hexCode(upper, lower)}`;
+      const changedHex = `${HEXAGRAM_NAME[`${changedUpper}-${changedLower}`]} ${HEXAGRAM_SYMBOL[`${changedUpper}-${changedLower}`]} ${hexCode(changedUpper, changedLower)}`;
+      const huHex = `${HEXAGRAM_NAME[`${huUpper}-${huLower}`]} ${HEXAGRAM_SYMBOL[`${huUpper}-${huLower}`]} ${hexCode(huUpper, huLower)}`;
+      const movingName = LINE_TO_NAME[moving];
+      const calcGroups = [
+        [
+          {
+            item: "本卦",
+            result: originHex
+          },
+          {
+            item: "上卦",
+            logic: `(年支+农历月+农历日)÷8\n=(${yearBranch}${yearNum}+${lunar.month}+${lunar.day})÷8\n=${Math.floor(upperSeed / 8)}余${upperRem}`,
+            result: `${upper} ${TRIGRAM_SYMBOL[upper]} ${TRIGRAM_LINES[upper].join("")} ${TRIGRAM_WUXING[upper]}`
+          },
+          {
+            item: "下卦",
+            logic: `(年支+农历月+农历日+时辰)÷8\n=(${yearBranch}${yearNum}+${lunar.month}+${lunar.day}+${hourBranch}${hourNum})÷8\n=${Math.floor(lowerSeed / 8)}余${lowerRem}`,
+            result: `${lower} ${TRIGRAM_SYMBOL[lower]} ${TRIGRAM_LINES[lower].join("")} ${TRIGRAM_WUXING[lower]}`
+          }
+        ],
+        [
+          {
+            item: "互卦",
+            result: huHex
+          },
+          {
+            item: "上互卦",
+            result: `${huUpper} ${TRIGRAM_SYMBOL[huUpper]} ${TRIGRAM_LINES[huUpper].join("")} ${TRIGRAM_WUXING[huUpper]}`
+          },
+          {
+            item: "下互卦",
+            result: `${huLower} ${TRIGRAM_SYMBOL[huLower]} ${TRIGRAM_LINES[huLower].join("")} ${TRIGRAM_WUXING[huLower]}`
+          }
+        ],
+        [
+          {
+            item: "动爻",
+            logic: `(年支+农历月+农历日+时辰)÷6\n=(${yearBranch}${yearNum}+${lunar.month}+${lunar.day}+${hourBranch}${hourNum})÷6\n=${Math.floor(lowerSeed / 6)}余${movingRawRem}`,
+            result: movingName,
+            extra: changedHex
+          },
+          {
+            item: "上变卦",
+            result: `${changedUpper} ${TRIGRAM_SYMBOL[changedUpper]} ${TRIGRAM_LINES[changedUpper].join("")} ${TRIGRAM_WUXING[changedUpper]}`
+          },
+          {
+            item: "下变卦",
+            result: `${changedLower} ${TRIGRAM_SYMBOL[changedLower]} ${TRIGRAM_LINES[changedLower].join("")} ${TRIGRAM_WUXING[changedLower]}`
+          }
+        ]
+      ];
+
+      return {
+        calcGroups,
+        lunarLine: `农历：${lunar.year}年${lunar.isLeap ? "闰" : ""}${lunar.month}月${lunar.day}日 ${yearGanZhiInfo.text}年 ${monthGanZhi}月 ${dayGanZhiInfo.text}日 ${hourGanZhi}时 【${zodiac}年】`
+      };
+    }
+
+    /**
+     * 格式化日期时间。
+     */
+    function formatDateTime(dt) {
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())}:${pad(dt.getSeconds())}`;
+    }
+
+    /**
+     * Date 转 YYYY-MM-DD HH:mm 字符串。
+     */
+    function toDateTimeTextValue(dt) {
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+    }
+
+    /**
+     * Date 转 YYYY-MM-DD 字符串。
+     */
+    function toDateValue(dt) {
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+    }
+
+    /**
+     * 解析 YYYY-MM-DD HH:mm。
+     */
+    function parseDateText(v) {
+      const text = (v || "").trim();
+      if (!text) return null;
+      const matched = text.match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/);
+      if (!matched) return null;
+      const year = Number(matched[1]);
+      const month = Number(matched[2]);
+      const day = Number(matched[3]);
+      const hour = Number(matched[4]);
+      const minute = Number(matched[5]);
+      const dt = new Date(year, month - 1, day, hour, minute, 0);
+      if (Number.isNaN(dt.getTime())) return null;
+      return dt;
+    }
+
+    /**
+     * 读取输入框日期时间（YYYY-MM-DD HH:mm）。
+     */
+    function parseInputDate() {
+      const dt = parseDateText(document.getElementById("dtInput").value);
+      return dt || new Date();
+    }
+
+    /**
+     * 填充弹窗中的小时和分钟选项（24小时制）。
+     */
+    function fillTimeOptions() {
+      const hourSelect = document.getElementById("modalHour");
+      const minuteSelect = document.getElementById("modalMinute");
+      hourSelect.innerHTML = "";
+      minuteSelect.innerHTML = "";
+      for (let h = 0; h < 24; h += 1) {
+        const v = String(h).padStart(2, "0");
+        hourSelect.insertAdjacentHTML("beforeend", `<option value="${v}">${v} 时</option>`);
+      }
+      for (let m = 0; m < 60; m += 1) {
+        const v = String(m).padStart(2, "0");
+        minuteSelect.insertAdjacentHTML("beforeend", `<option value="${v}">${v} 分</option>`);
+      }
+    }
+
+    /**
+     * 判断闰年。
+     */
+    function isLeapYear(year) {
+      return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+    }
+
+    /**
+     * 获取指定年月天数。
+     */
+    function getDaysInMonth(year, month) {
+      const table = [31, isLeapYear(year) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      return table[month - 1];
+    }
+
+    /**
+     * 填充年/月选项并同步日选项。
+     */
+    function fillDateOptions(baseDate) {
+      const yearSelect = document.getElementById("modalYear");
+      const monthSelect = document.getElementById("modalMonth");
+
+      yearSelect.innerHTML = "";
+      monthSelect.innerHTML = "";
+
+      for (let y = 1900; y <= 2100; y += 1) {
+        const v = String(y);
+        yearSelect.insertAdjacentHTML("beforeend", `<option value="${v}">${v} 年</option>`);
+      }
+      for (let m = 1; m <= 12; m += 1) {
+        const v = String(m).padStart(2, "0");
+        monthSelect.insertAdjacentHTML("beforeend", `<option value="${v}">${v} 月</option>`);
+      }
+
+      yearSelect.value = String(baseDate.getFullYear());
+      monthSelect.value = String(baseDate.getMonth() + 1).padStart(2, "0");
+      syncDayOptions(baseDate.getDate());
+    }
+
+    /**
+     * 按选中的年/月刷新日选项。
+     */
+    function syncDayOptions(preferredDay) {
+      const year = Number(document.getElementById("modalYear").value);
+      const month = Number(document.getElementById("modalMonth").value);
+      const daySelect = document.getElementById("modalDay");
+      const maxDay = getDaysInMonth(year, month);
+      const targetDay = Math.min(preferredDay || 1, maxDay);
+
+      daySelect.innerHTML = "";
+      for (let d = 1; d <= maxDay; d += 1) {
+        const v = String(d).padStart(2, "0");
+        daySelect.insertAdjacentHTML("beforeend", `<option value="${v}">${v} 日</option>`);
+      }
+      daySelect.value = String(targetDay).padStart(2, "0");
+    }
+
+    /**
+     * 打开时间弹窗并同步当前输入值。
+     */
+    function openPickerModal(baseDate) {
+      const modal = document.getElementById("pickerModal");
+      const hourSelect = document.getElementById("modalHour");
+      const minuteSelect = document.getElementById("modalMinute");
+      fillDateOptions(baseDate);
+      hourSelect.value = String(baseDate.getHours()).padStart(2, "0");
+      minuteSelect.value = String(baseDate.getMinutes()).padStart(2, "0");
+      modal.classList.add("show");
+    }
+
+    /**
+     * 关闭时间弹窗。
+     */
+    function closePickerModal() {
+      document.getElementById("pickerModal").classList.remove("show");
+    }
+
+    /**
+     * 渲染八卦万物类象全表。
+     */
+    function renderBaguaXiang() {
+      const html = BA_GUA_XIANG.map((gua) => {
+        const lines = gua.lines.map(([key, value]) => {
+          return `<p class="xiang-line"><span class="xiang-key">${key}：</span>${value}</p>`;
+        }).join("");
+        return (
+          `<details class="xiang-detail">` +
+          `<summary class="xiang-summary">${gua.name}</summary>` +
+          `<div class="xiang-body">${lines}</div>` +
+          `</details>`
+        );
+      }).join("");
+      document.getElementById("xiangContent").innerHTML = html;
+    }
+
+    /**
+     * 将结果渲染到页面。
+     */
+    function render(result) {
+      document.getElementById("lunarLine").textContent = result.lunarLine;
+      document.getElementById("calcContent").innerHTML = result.calcGroups.map((group) => {
+        return (
+          `<div class="calc-row">` +
+          group.map((row) => {
+            const isMoving = row.item === "动爻";
+            return (
+              `<div class="calc-section">` +
+              `<div class="${isMoving ? 'calc-inline' : ''}">` +
+              `<p class="calc-h1">${row.item}</p>` +
+              `<p class="calc-result">${row.result}</p>` +
+              `</div>` +
+              (row.extra ? `<p class="calc-result">${row.extra}</p>` : "") +
+              (row.logic ? `<p class="calc-logic">${row.logic}</p>` : "") +
+              `</div>`
+            );
+          }).join("") +
+          `</div>`
+        );
+      }).join("");
+    }
+
+    /**
+     * 绑定事件并初始化。
+     */
+    function init() {
+      const dtInput = document.getElementById("dtInput");
+      const modalYear = document.getElementById("modalYear");
+      const modalMonth = document.getElementById("modalMonth");
+      const modalDay = document.getElementById("modalDay");
+      const modalHour = document.getElementById("modalHour");
+      const modalMinute = document.getElementById("modalMinute");
+      const pickerModal = document.getElementById("pickerModal");
+      const now = new Date();
+      fillTimeOptions();
+      fillDateOptions(now);
+      renderBaguaXiang();
+      dtInput.value = toDateTimeTextValue(now);
+      render(meihuaFromDate(now));
+
+      document.getElementById("pickBtn").addEventListener("click", () => {
+        const typedDate = parseDateText(dtInput.value);
+        openPickerModal(typedDate || new Date());
+      });
+
+      document.getElementById("modalCancelBtn").addEventListener("click", () => {
+        closePickerModal();
+      });
+
+      document.getElementById("modalNowBtn").addEventListener("click", () => {
+        const cur = new Date();
+        modalYear.value = String(cur.getFullYear());
+        modalMonth.value = String(cur.getMonth() + 1).padStart(2, "0");
+        syncDayOptions(cur.getDate());
+        modalHour.value = String(cur.getHours()).padStart(2, "0");
+        modalMinute.value = String(cur.getMinutes()).padStart(2, "0");
+      });
+
+      modalYear.addEventListener("change", () => {
+        const currentDay = Number(modalDay.value || "1");
+        syncDayOptions(currentDay);
+      });
+
+      modalMonth.addEventListener("change", () => {
+        const currentDay = Number(modalDay.value || "1");
+        syncDayOptions(currentDay);
+      });
+
+      document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+        const datePart = `${modalYear.value}-${modalMonth.value}-${modalDay.value}`;
+        const dtText = `${datePart} ${modalHour.value}:${modalMinute.value}`;
+        const dt = parseDateText(dtText);
+        if (!dt) return;
+        dtInput.value = toDateTimeTextValue(dt);
+        render(meihuaFromDate(dt));
+        closePickerModal();
+      });
+
+      pickerModal.addEventListener("click", (event) => {
+        if (event.target === pickerModal) {
+          closePickerModal();
+        }
+      });
+
+      dtInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          render(meihuaFromDate(parseInputDate()));
+        }
+      });
+
+      dtInput.addEventListener("blur", () => {
+        render(meihuaFromDate(parseInputDate()));
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
