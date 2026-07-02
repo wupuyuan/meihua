@@ -1,0 +1,78 @@
+export interface LiuGong {
+  palace: string;
+  wuXing: string;
+  order: number;
+  name: string;
+  symbol: string;
+  code: string;
+  upper: string;
+  lower: string;
+  level: string;
+}
+
+export const LIU_GONG: LiuGong[] = [
+  { palace: '乾宫', wuXing: '金', order: 1, name: '乾为天', symbol: '䷀', code: '111111', upper: '乾 ☰ 111', lower: '乾 ☰ 111', level: '本宫' },
+  { palace: '乾宫', wuXing: '金', order: 2, name: '天风姤', symbol: '䷫', code: '111110', upper: '乾 ☰ 111', lower: '巽 ☴ 110', level: '一世' },
+  { palace: '乾宫', wuXing: '金', order: 3, name: '天山遁', symbol: '䷠', code: '111100', upper: '乾 ☰ 111', lower: '艮 ☶ 100', level: '二世' },
+  { palace: '乾宫', wuXing: '金', order: 4, name: '天地否', symbol: '䷋', code: '111000', upper: '乾 ☰ 111', lower: '坤 ☷ 000', level: '三世' },
+  { palace: '乾宫', wuXing: '金', order: 5, name: '风地观', symbol: '䷓', code: '110000', upper: '巽 ☴ 110', lower: '坤 ☷ 000', level: '四世' },
+  { palace: '乾宫', wuXing: '金', order: 6, name: '山地剥', symbol: '䷖', code: '100000', upper: '艮 ☶ 100', lower: '坤 ☷ 000', level: '五世' },
+  { palace: '乾宫', wuXing: '金', order: 7, name: '火地晋', symbol: '䷝', code: '101000', upper: '离 ☲ 101', lower: '坤 ☷ 000', level: '游魂' },
+  { palace: '乾宫', wuXing: '金', order: 8, name: '火天大有', symbol: '䷍', code: '101111', upper: '离 ☲ 101', lower: '乾 ☰ 111', level: '归魂' },
+  { palace: '兑宫', wuXing: '金', order: 1, name: '兑为泽', symbol: '䷹', code: '011011', upper: '兑 ☱ 011', lower: '兑 ☱ 011', level: '本宫' },
+  { palace: '兑宫', wuXing: '金', order: 2, name: '泽水困', symbol: '䷮', code: '011010', upper: '兑 ☱ 011', lower: '坎 ☵ 010', level: '一世' },
+  { palace: '兑宫', wuXing: '金', order: 3, name: '泽地萃', symbol: '䷬', code: '011000', upper: '兑 ☱ 011', lower: '坤 ☷ 000', level: '二世' },
+  { palace: '兑宫', wuXing: '金', order: 4, name: '泽山咸', symbol: '䷞', code: '011100', upper: '兑 ☱ 011', lower: '艮 ☶ 100', level: '三世' },
+  { palace: '兑宫', wuXing: '金', order: 5, name: '水山蹇', symbol: '䷦', code: '010100', upper: '坎 ☵ 010', lower: '艮 ☶ 100', level: '四世' },
+  { palace: '兑宫', wuXing: '金', order: 6, name: '地山谦', symbol: '䷎', code: '000100', upper: '坤 ☷ 000', lower: '艮 ☶ 100', level: '五世' },
+  { palace: '兑宫', wuXing: '金', order: 7, name: '雷山小过', symbol: '䷽', code: '001100', upper: '震 ☳ 001', lower: '艮 ☶ 100', level: '游魂' },
+  { palace: '兑宫', wuXing: '金', order: 8, name: '雷泽归妹', symbol: '䷵', code: '001011', upper: '震 ☳ 001', lower: '兑 ☱ 011', level: '归魂' },
+  { palace: '离宫', wuXing: '火', order: 1, name: '离为火', symbol: '䷝', code: '101101', upper: '离 ☲ 101', lower: '离 ☲ 101', level: '本宫' },
+  { palace: '离宫', wuXing: '火', order: 2, name: '火山旅', symbol: '䷻', code: '101100', upper: '离 ☲ 101', lower: '艮 ☶ 100', level: '一世' },
+  { palace: '离宫', wuXing: '火', order: 3, name: '火风鼎', symbol: '䷲', code: '101110', upper: '离 ☲ 101', lower: '巽 ☴ 110', level: '二世' },
+  { palace: '离宫', wuXing: '火', order: 4, name: '火水未济', symbol: '䷿', code: '101010', upper: '离 ☲ 101', lower: '坎 ☵ 010', level: '三世' },
+  { palace: '离宫', wuXing: '火', order: 5, name: '山水蒙', symbol: '䷄', code: '100010', upper: '艮 ☶ 100', lower: '坎 ☵ 010', level: '四世' },
+  { palace: '离宫', wuXing: '火', order: 6, name: '风水涣', symbol: '䷺', code: '110010', upper: '巽 ☴ 110', lower: '坎 ☵ 010', level: '五世' },
+  { palace: '离宫', wuXing: '火', order: 7, name: '天水讼', symbol: '䷅', code: '111010', upper: '乾 ☰ 111', lower: '坎 ☵ 010', level: '游魂' },
+  { palace: '离宫', wuXing: '火', order: 8, name: '天火同人', symbol: '䷌', code: '111101', upper: '乾 ☰ 111', lower: '离 ☲ 101', level: '归魂' },
+  { palace: '震宫', wuXing: '木', order: 1, name: '震为雷', symbol: '䷳', code: '001001', upper: '震 ☳ 001', lower: '震 ☳ 001', level: '本宫' },
+  { palace: '震宫', wuXing: '木', order: 2, name: '雷地豫', symbol: '䷏', code: '001000', upper: '震 ☳ 001', lower: '坤 ☷ 000', level: '一世' },
+  { palace: '震宫', wuXing: '木', order: 3, name: '雷水解', symbol: '䷧', code: '001010', upper: '震 ☳ 001', lower: '坎 ☵ 010', level: '二世' },
+  { palace: '震宫', wuXing: '木', order: 4, name: '雷风恒', symbol: '䷟', code: '001110', upper: '震 ☳ 001', lower: '巽 ☴ 110', level: '三世' },
+  { palace: '震宫', wuXing: '木', order: 5, name: '地风升', symbol: '䷭', code: '000110', upper: '坤 ☷ 000', lower: '巽 ☴ 110', level: '四世' },
+  { palace: '震宫', wuXing: '木', order: 6, name: '水风井', symbol: '䷯', code: '010110', upper: '坎 ☵ 010', lower: '巽 ☴ 110', level: '五世' },
+  { palace: '震宫', wuXing: '木', order: 7, name: '泽风大过', symbol: '䷛', code: '011110', upper: '兑 ☱ 011', lower: '巽 ☴ 110', level: '游魂' },
+  { palace: '震宫', wuXing: '木', order: 8, name: '泽雷随', symbol: '䷐', code: '011001', upper: '兑 ☱ 011', lower: '震 ☳ 001', level: '归魂' },
+  { palace: '巽宫', wuXing: '木', order: 1, name: '巽为风', symbol: '䷸', code: '110110', upper: '巽 ☴ 110', lower: '巽 ☴ 110', level: '本宫' },
+  { palace: '巽宫', wuXing: '木', order: 2, name: '风天小畜', symbol: '䷩', code: '110111', upper: '巽 ☴ 110', lower: '乾 ☰ 111', level: '一世' },
+  { palace: '巽宫', wuXing: '木', order: 3, name: '风火家人', symbol: '䷥', code: '110101', upper: '巽 ☴ 110', lower: '离 ☲ 101', level: '二世' },
+  { palace: '巽宫', wuXing: '木', order: 4, name: '风雷益', symbol: '䷩', code: '110001', upper: '巽 ☴ 110', lower: '震 ☳ 001', level: '三世' },
+  { palace: '巽宫', wuXing: '木', order: 5, name: '天雷无妄', symbol: '䷘', code: '111001', upper: '乾 ☰ 111', lower: '震 ☳ 001', level: '四世' },
+  { palace: '巽宫', wuXing: '木', order: 6, name: '火雷噬嗑', symbol: '䷔', code: '101001', upper: '离 ☲ 101', lower: '震 ☳ 001', level: '五世' },
+  { palace: '巽宫', wuXing: '木', order: 7, name: '山雷颐', symbol: '䷚', code: '100001', upper: '艮 ☶ 100', lower: '震 ☳ 001', level: '游魂' },
+  { palace: '巽宫', wuXing: '木', order: 8, name: '山风蛊', symbol: '䷑', code: '100110', upper: '艮 ☶ 100', lower: '巽 ☴ 110', level: '归魂' },
+  { palace: '坎宫', wuXing: '水', order: 1, name: '坎为水', symbol: '䷵', code: '010010', upper: '坎 ☵ 010', lower: '坎 ☵ 010', level: '本宫' },
+  { palace: '坎宫', wuXing: '水', order: 2, name: '水泽节', symbol: '䷗', code: '010011', upper: '坎 ☵ 010', lower: '兑 ☱ 011', level: '一世' },
+  { palace: '坎宫', wuXing: '水', order: 3, name: '水雷屯', symbol: '䷂', code: '010001', upper: '坎 ☵ 010', lower: '震 ☳ 001', level: '二世' },
+  { palace: '坎宫', wuXing: '水', order: 4, name: '水火既济', symbol: '䷾', code: '010101', upper: '坎 ☵ 010', lower: '离 ☲ 101', level: '三世' },
+  { palace: '坎宫', wuXing: '水', order: 5, name: '泽火革', symbol: '䷰', code: '011101', upper: '兑 ☱ 011', lower: '离 ☲ 101', level: '四世' },
+  { palace: '坎宫', wuXing: '水', order: 6, name: '雷火丰', symbol: '䷶', code: '001101', upper: '震 ☳ 001', lower: '离 ☲ 101', level: '五世' },
+  { palace: '坎宫', wuXing: '水', order: 7, name: '地火明夷', symbol: '䷣', code: '000101', upper: '坤 ☷ 000', lower: '离 ☲ 101', level: '游魂' },
+  { palace: '坎宫', wuXing: '水', order: 8, name: '地水师', symbol: '䷆', code: '000010', upper: '坤 ☷ 000', lower: '坎 ☵ 010', level: '归魂' },
+  { palace: '艮宫', wuXing: '土', order: 1, name: '艮为山', symbol: '䷳', code: '100100', upper: '艮 ☶ 100', lower: '艮 ☶ 100', level: '本宫' },
+  { palace: '艮宫', wuXing: '土', order: 2, name: '山火贲', symbol: '䷕', code: '100101', upper: '艮 ☶ 100', lower: '离 ☲ 101', level: '一世' },
+  { palace: '艮宫', wuXing: '土', order: 3, name: '山天大畜', symbol: '䷮', code: '100111', upper: '艮 ☶ 100', lower: '乾 ☰ 111', level: '二世' },
+  { palace: '艮宫', wuXing: '土', order: 4, name: '山泽损', symbol: '䷬', code: '100011', upper: '艮 ☶ 100', lower: '兑 ☱ 011', level: '三世' },
+  { palace: '艮宫', wuXing: '土', order: 5, name: '火泽睽', symbol: '䷷', code: '101011', upper: '离 ☲ 101', lower: '兑 ☱ 011', level: '四世' },
+  { palace: '艮宫', wuXing: '土', order: 6, name: '天泽履', symbol: '䷉', code: '111011', upper: '乾 ☰ 111', lower: '兑 ☱ 011', level: '五世' },
+  { palace: '艮宫', wuXing: '土', order: 7, name: '风泽中孚', symbol: '䷼', code: '110011', upper: '巽 ☴ 110', lower: '兑 ☱ 011', level: '游魂' },
+  { palace: '艮宫', wuXing: '土', order: 8, name: '风山渐', symbol: '䷷', code: '110100', upper: '巽 ☴ 110', lower: '艮 ☶ 100', level: '归魂' },
+  { palace: '坤宫', wuXing: '土', order: 1, name: '坤为地', symbol: '䷁', code: '000000', upper: '坤 ☷ 000', lower: '坤 ☷ 000', level: '本宫' },
+  { palace: '坤宫', wuXing: '土', order: 2, name: '地雷复', symbol: '䷗', code: '000001', upper: '坤 ☷ 000', lower: '震 ☳ 001', level: '一世' },
+  { palace: '坤宫', wuXing: '土', order: 3, name: '地泽临', symbol: '䷒', code: '000011', upper: '坤 ☷ 000', lower: '兑 ☱ 011', level: '二世' },
+  { palace: '坤宫', wuXing: '土', order: 4, name: '地天泰', symbol: '䷊', code: '000111', upper: '坤 ☷ 000', lower: '乾 ☰ 111', level: '三世' },
+  { palace: '坤宫', wuXing: '土', order: 5, name: '雷天大壮', symbol: '䷡', code: '001111', upper: '震 ☳ 001', lower: '乾 ☰ 111', level: '四世' },
+  { palace: '坤宫', wuXing: '土', order: 6, name: '泽天夬', symbol: '䷪', code: '011111', upper: '兑 ☱ 011', lower: '乾 ☰ 111', level: '五世' },
+  { palace: '坤宫', wuXing: '土', order: 7, name: '水天需', symbol: '䷕', code: '010111', upper: '坎 ☵ 010', lower: '乾 ☰ 111', level: '游魂' },
+  { palace: '坤宫', wuXing: '土', order: 8, name: '水地比', symbol: '䷇', code: '010000', upper: '坎 ☵ 010', lower: '坤 ☷ 000', level: '归魂' },
+];

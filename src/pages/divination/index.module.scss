@@ -1,0 +1,180 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: $spacing-lg $page-padding;
+  background-color: $color-bg-page;
+}
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  border: 1px solid $color-border-gold;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+}
+
+.cardTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  margin-bottom: $spacing-md;
+  text-align: center;
+}
+
+.buttonRow {
+  display: flex;
+  gap: $spacing-md;
+  margin-top: $spacing-lg;
+}
+
+.button {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-md;
+  background: $color-primary;
+  border-radius: $radius-button;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-white;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.buttonSecondary {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-md;
+  background: transparent;
+  border: 1px solid $color-primary;
+  border-radius: $radius-button;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-primary;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.moduleRow {
+  display: flex;
+  align-items: stretch;
+  gap: $spacing-md;
+  height: 56px;
+  margin: (-$spacing-lg) 0 $spacing-md (-$spacing-lg);
+}
+
+.moduleTitle {
+  background: $color-primary;
+  color: $color-text-primary;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  padding: 0;
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 130rpx;
+  height: 100%;
+  letter-spacing: 4rpx;
+}
+
+.lunarCard {
+  padding: 0;
+}
+
+.lunarRow {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  height: 91px;
+}
+
+.lunarRight {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  margin-left: $spacing-md;
+  flex: 1;
+  min-width: 0;
+}
+
+.lunarTag {
+  background: $color-primary;
+  color: $color-text-primary;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  padding: 0;
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 130rpx;
+  flex-shrink: 0;
+  height: 100%;
+}
+
+.lunarDateText {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  white-space: nowrap;
+  margin-top: 1px;
+}
+
+.lunarGanZhi {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  white-space: nowrap;
+}
+
+.hexResult {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.subList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.subItem {
+  background: $color-bg-inner;
+  border-radius: $radius-sm;
+  padding: $spacing-sm $spacing-md;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.subTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-bold;
+  color: $color-primary-light;
+  flex-shrink: 0;
+}
+
+.subResult {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  flex-shrink: 0;
+}
+
+.subLogic {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  white-space: nowrap;
+  width: 100%;
+}

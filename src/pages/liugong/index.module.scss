@@ -1,0 +1,54 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: $spacing-lg $page-padding;
+  background-color: $color-bg-page;
+}
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  border: 1px solid $color-border-gold;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+}
+
+.title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  margin-bottom: $spacing-md;
+  text-align: center;
+}
+
+.table {
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  background: #141415;
+  padding: $spacing-sm 0;
+}
+
+.row {
+  display: flex;
+  border-top: 1px solid $color-border;
+  padding: $spacing-xs 0;
+}
+
+.cell {
+  flex: 1;
+  text-align: center;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  word-break: keep-all;
+}
+
+.header .cell {
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}

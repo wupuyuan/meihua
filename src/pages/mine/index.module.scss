@@ -1,0 +1,46 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: $spacing-lg $page-padding;
+  background-color: $color-bg-page;
+}
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  border: 1px solid $color-border-gold;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+}
+
+.title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  margin-bottom: $spacing-md;
+  text-align: center;
+}
+
+.sectionTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-primary-light;
+  margin-top: $spacing-md;
+  margin-bottom: $spacing-sm;
+}
+
+.text {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-loose;
+  margin-bottom: $spacing-sm;
+}
+
+.listItem {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-loose;
+  padding-left: $spacing-md;
+  margin-bottom: $spacing-xs;
+}
